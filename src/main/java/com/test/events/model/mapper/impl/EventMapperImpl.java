@@ -1,0 +1,37 @@
+package com.test.events.model.mapper.impl;
+
+import com.test.events.model.dto.EventResponseDto;
+import com.test.events.model.entity.Event;
+import com.test.events.model.mapper.EventMapper;
+import com.test.events.payload.CreateEventPayload;
+import org.springframework.stereotype.Component;
+
+@Component
+public class EventMapperImpl implements EventMapper {
+
+    @Override
+    public Event toEntity(CreateEventPayload payload) {
+        return Event.builder()
+                .title(payload.getTitle())
+                .description(payload.getDescription())
+                .location(payload.getLocation())
+                .eventDate(payload.getEventDate())
+                .capacity(payload.getCapacity())
+                .category(payload.getCategory())
+                .build();
+    }
+
+    @Override
+    public EventResponseDto toDto(Event event) {
+        return EventResponseDto.builder()
+                .id(event.getId())
+                .eventCode(event.getEventCode())
+                .title(event.getTitle())
+                .description(event.getDescription())
+                .location(event.getLocation())
+                .eventDate(event.getEventDate())
+                .capacity(event.getCapacity())
+                .category(event.getCategory())
+                .build();
+    }
+}

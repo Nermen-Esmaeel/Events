@@ -1,0 +1,15 @@
+﻿# IntelliJ
+.idea/
+*.iml
+
+# Maven build output
+target/
+
+# Local H2 database files
+database/*.mv.db
+database/*.trace.db
+
+# Local secrets / environment files
+.env
+application-local.properties
+application-prod.properties
