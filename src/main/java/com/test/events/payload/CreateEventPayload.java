@@ -1,5 +1,6 @@
 package com.test.events.payload;
 
+import com.test.events.model.enums.EventStatus;
 import jakarta.validation.constraints.Future;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -19,9 +20,15 @@ public class CreateEventPayload {
     @NotBlank(message = "Location is required")
     private String location;
 
-    @NotNull(message = "Event date is required")
-    @Future(message = "Event date must be in the future")
-    private LocalDateTime eventDate;
+
+    @NotNull(message = "Start date and time is required")
+    @Future(message = "Start date must be in the future")
+    private LocalDateTime startDateTime;
+
+    @NotNull(message = "End date and time is required")
+    @Future(message = "End date must be in the future")
+    private LocalDateTime endDateTime;
+
 
     @NotNull(message = "Capacity is required")
     @Positive(message = "Capacity must be greater than zero")
@@ -29,4 +36,10 @@ public class CreateEventPayload {
 
     @NotBlank(message = "Category is required")
     private String category;
+
+    @NotNull(message = "Event status is required")
+    private EventStatus status;
+
+    @NotNull(message = "Event type ID is required")
+    private Integer eventTypeId;
 }

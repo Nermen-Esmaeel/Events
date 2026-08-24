@@ -16,6 +16,13 @@ public class GlobalExceptionHandler {
                 .body(Map.of("message", exception.getMessage()));
     }
 
+    // أضفنا هذا المعالج الجديد هنا
+    @ExceptionHandler(EventTypeNotFoundException.class)
+    public ResponseEntity<Map<String, String>> handleEventTypeNotFound(EventTypeNotFoundException exception) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(Map.of("message", exception.getMessage()));
+    }
+
     @ExceptionHandler(EventAlreadyExistsException.class)
     public ResponseEntity<Map<String, String>> handleAlreadyExists(EventAlreadyExistsException exception) {
         return ResponseEntity.status(HttpStatus.CONFLICT)

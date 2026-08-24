@@ -21,5 +21,28 @@
                 stripComments="true"/>
     </changeSet>
 
+    <changeSet id="003-create-event-types-table" author="nermen">
+        <sqlFile
+                path="003-create-event-types-table.sql"
+                relativeToChangelogFile="true"
+                splitStatements="true"
+                stripComments="true"/>
+    </changeSet>
+
+    <changeSet id="004-add-deleted-at-to-events" author="nermen">
+        <sqlFile
+                path="004-add-deleted-at-to-events.sql"
+                relativeToChangelogFile="true"
+                splitStatements="true"
+                stripComments="true"/>
+    </changeSet>
+
+    <changeSet id="005-update-event-dates" author="nermen">
+        <sqlFile
+                path="005-update-event-dates.sql"
+                relativeToChangelogFile="true"
+                splitStatements="true"
+                stripComments="true"/>
+    </changeSet>
 
 </databaseChangeLog>

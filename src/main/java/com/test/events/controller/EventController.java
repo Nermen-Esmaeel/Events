@@ -1,30 +1,24 @@
 package com.test.events.controller;
 
-
 import com.test.events.model.dto.EventResponseDto;
+import com.test.events.model.enums.EventStatus;
 import com.test.events.payload.CreateEventPayload;
 import com.test.events.payload.UpdateEventPayload;
 import com.test.events.service.EventService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Positive;
 import lombok.RequiredArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @RestController
-@RequestMapping("/events" )
+@RequestMapping("/events") // ملاحظة: إذا طلب المدرب /api/events يمكنك تعديلها هنا
 @RequiredArgsConstructor
 @Validated
 public class EventController {
@@ -39,9 +33,16 @@ public class EventController {
                 .body(eventService.createEvent(payload));
     }
 
+    // تم دمج دالة getEvents هنا: هذه الدالة الآن تجلب الكل أو تفلتر حسب المعطيات
     @GetMapping
-    public ResponseEntity<List<EventResponseDto>> getEvents() {
-        return ResponseEntity.ok(eventService.getEvents());
+    public ResponseEntity<List<EventResponseDto>> searchOrGetEvents(
+            @RequestParam(required = false) EventStatus status,
+            @RequestParam(required = false) Integer eventTypeId,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime from,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime to) {
+
+        List<EventResponseDto> events = eventService.searchEvents(status, eventTypeId, from, to);
+        return ResponseEntity.ok(events);
     }
 
     @GetMapping("/{id}")
@@ -83,5 +84,27 @@ public class EventController {
             @RequestParam @Positive Integer additionalCapacity) {
 
         return ResponseEntity.ok(eventService.addCapacity(id, additionalCapacity));
+    }
+
+    @GetMapping("/upcoming")
+    public ResponseEntity<List<EventResponseDto>> getUpcomingEvents() {
+        List<EventResponseDto> events = eventService.getUpcomingEvents();
+        return ResponseEntity.ok(events);
+    }
+
+    // ==========================================
+    // مسارات الحذف المرن (Soft Delete) الجديدة
+    // ==========================================
+
+    @GetMapping("/deleted")
+    public ResponseEntity<List<EventResponseDto>> getDeletedEvents() {
+        return ResponseEntity.ok(eventService.getDeletedEvents());
+    }
+
+    @PostMapping("/{id}/restore")
+    public ResponseEntity<EventResponseDto> restoreEvent(@PathVariable Integer id) {
+        eventService.restoreEvent(id);
+        // نرجع الفعالية بعد استرجاعها ليتأكد المستخدم من نجاح العملية
+        return ResponseEntity.ok(eventService.getEventById(id));
     }
 }

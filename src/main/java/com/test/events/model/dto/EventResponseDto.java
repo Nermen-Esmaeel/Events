@@ -1,5 +1,6 @@
 package com.test.events.model.dto;
 
+import com.test.events.model.enums.EventStatus;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -21,4 +22,7 @@ public class EventResponseDto {
     private LocalDateTime eventDate;
     private Integer capacity;
     private String category;
+    private EventStatus status;
+    private Integer eventTypeId;
+    private String eventTypeName;
 }

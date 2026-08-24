@@ -18,6 +18,7 @@ public class EventMapperImpl implements EventMapper {
                 .eventDate(payload.getEventDate())
                 .capacity(payload.getCapacity())
                 .category(payload.getCategory())
+                .status(payload.getStatus())
                 .build();
     }
 
@@ -32,6 +33,7 @@ public class EventMapperImpl implements EventMapper {
                 .eventDate(event.getEventDate())
                 .capacity(event.getCapacity())
                 .category(event.getCategory())
+                .status(event.getStatus())
                 .build();
     }
 }
