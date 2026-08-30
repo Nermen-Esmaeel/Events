@@ -20,7 +20,6 @@ public class CreateEventPayload {
     @NotBlank(message = "Location is required")
     private String location;
 
-
     @NotNull(message = "Start date and time is required")
     @Future(message = "Start date must be in the future")
     private LocalDateTime startDateTime;
@@ -28,7 +27,6 @@ public class CreateEventPayload {
     @NotNull(message = "End date and time is required")
     @Future(message = "End date must be in the future")
     private LocalDateTime endDateTime;
-
 
     @NotNull(message = "Capacity is required")
     @Positive(message = "Capacity must be greater than zero")

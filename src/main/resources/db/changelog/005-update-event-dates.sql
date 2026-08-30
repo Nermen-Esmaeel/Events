@@ -1,3 +1,0 @@
-ALTER TABLE events DROP COLUMN event_date;
-ALTER TABLE events ADD COLUMN start_date_time TIMESTAMP NOT NULL;
-ALTER TABLE events ADD COLUMN end_date_time TIMESTAMP NOT NULL;

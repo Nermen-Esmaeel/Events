@@ -1,71 +1,63 @@
 package com.test.events.controller;
 
-import com.test.events.exception.EventTypeNotFoundException;
-import com.test.events.model.entity.EventType;
-import com.test.events.repository.EventTypeRepository;
+import com.test.events.model.dto.EventTypeResponseDto;
+import com.test.events.payload.EventTypePayload;
+import com.test.events.service.EventTypeService;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Positive;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/event-types")
 @RequiredArgsConstructor
+@Validated
 public class EventTypeController {
 
-    private final EventTypeRepository eventTypeRepository;
+    private final EventTypeService eventTypeService;
 
-    // 1. إنشاء نوع فعالية جديد (مع التحقق من عدم التكرار)
     @PostMapping
-    public ResponseEntity<EventType> createEventType(@RequestBody EventType eventType) {
-        if (eventTypeRepository.existsByName(eventType.getName())) {
-            throw new IllegalArgumentException("Event Type name already exists: " + eventType.getName());
-        }
-        EventType savedType = eventTypeRepository.save(eventType);
-        return ResponseEntity.status(HttpStatus.CREATED).body(savedType);
+    public ResponseEntity<EventTypeResponseDto> createEventType(
+            @Valid @RequestBody EventTypePayload payload) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(eventTypeService.createEventType(payload));
     }
 
-    // 2. جلب جميع أنواع الفعاليات
     @GetMapping
-    public ResponseEntity<List<EventType>> getAllEventTypes() {
-        List<EventType> types = eventTypeRepository.findAll();
-        return ResponseEntity.ok(types);
+    public ResponseEntity<List<EventTypeResponseDto>> getAllEventTypes() {
+        return ResponseEntity.ok(eventTypeService.getAllEventTypes());
     }
 
-    // 3. جلب نوع فعالية برقم المعرف
     @GetMapping("/{id}")
-    public ResponseEntity<EventType> getEventTypeById(@PathVariable Integer id) {
-        EventType eventType = eventTypeRepository.findById(id)
-                .orElseThrow(() -> new EventTypeNotFoundException("Event Type not found with id: " + id));
-        return ResponseEntity.ok(eventType);
+    public ResponseEntity<EventTypeResponseDto> getEventTypeById(
+            @PathVariable @Positive Integer id) {
+        return ResponseEntity.ok(eventTypeService.getEventTypeById(id));
     }
 
-    // 4. تعديل نوع فعالية
     @PutMapping("/{id}")
-    public ResponseEntity<EventType> updateEventType(@PathVariable Integer id, @RequestBody EventType updatedDetails) {
-        EventType eventType = eventTypeRepository.findById(id)
-                .orElseThrow(() -> new EventTypeNotFoundException("Event Type not found with id: " + id));
-
-        // التحقق من أن الاسم الجديد غير مستخدم من قبل نوع آخر
-        if (eventTypeRepository.existsByName(updatedDetails.getName()) &&
-                !eventType.getName().equals(updatedDetails.getName())) {
-            throw new IllegalArgumentException("Event Type name already exists: " + updatedDetails.getName());
-        }
-
-        eventType.setName(updatedDetails.getName());
-        EventType savedType = eventTypeRepository.save(eventType);
-        return ResponseEntity.ok(savedType);
+    public ResponseEntity<EventTypeResponseDto> updateEventType(
+            @PathVariable @Positive Integer id,
+            @Valid @RequestBody EventTypePayload payload) {
+        return ResponseEntity.ok(
+                eventTypeService.updateEventType(id, payload));
     }
 
-    // 5. حذف نوع فعالية
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteEventType(@PathVariable Integer id) {
-        EventType eventType = eventTypeRepository.findById(id)
-                .orElseThrow(() -> new EventTypeNotFoundException("Event Type not found with id: " + id));
-
-        eventTypeRepository.delete(eventType);
+    public ResponseEntity<Void> deleteEventType(
+            @PathVariable @Positive Integer id) {
+        eventTypeService.deleteEventType(id);
         return ResponseEntity.noContent().build();
     }
 }

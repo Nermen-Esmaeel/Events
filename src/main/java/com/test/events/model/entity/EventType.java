@@ -18,7 +18,6 @@ public class EventType {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    // استخدمنا unique = true لضمان عدم تكرار الاسم كما هو مطلوب
     @Column(nullable = false, unique = true)
     private String name;
 }

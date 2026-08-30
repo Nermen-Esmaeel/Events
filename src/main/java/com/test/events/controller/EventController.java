@@ -18,7 +18,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @RestController
-@RequestMapping("/events") // ملاحظة: إذا طلب المدرب /api/events يمكنك تعديلها هنا
+@RequestMapping("/api/events")
 @RequiredArgsConstructor
 @Validated
 public class EventController {
@@ -33,7 +33,6 @@ public class EventController {
                 .body(eventService.createEvent(payload));
     }
 
-    // تم دمج دالة getEvents هنا: هذه الدالة الآن تجلب الكل أو تفلتر حسب المعطيات
     @GetMapping
     public ResponseEntity<List<EventResponseDto>> searchOrGetEvents(
             @RequestParam(required = false) EventStatus status,
@@ -103,8 +102,7 @@ public class EventController {
 
     @PostMapping("/{id}/restore")
     public ResponseEntity<EventResponseDto> restoreEvent(@PathVariable Integer id) {
-        eventService.restoreEvent(id);
-        // نرجع الفعالية بعد استرجاعها ليتأكد المستخدم من نجاح العملية
-        return ResponseEntity.ok(eventService.getEventById(id));
+        return ResponseEntity.ok(eventService.restoreEvent(id));
+
     }
 }

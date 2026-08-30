@@ -7,12 +7,9 @@ import com.test.events.payload.UpdateEventPayload;
 
 import java.time.LocalDateTime;
 import java.util.List;
-
 public interface EventService {
 
     EventResponseDto createEvent(CreateEventPayload payload);
-
-    List<EventResponseDto> getEvents();
 
     EventResponseDto getEventById(Integer id);
 
@@ -26,12 +23,15 @@ public interface EventService {
 
     EventResponseDto addCapacity(Integer id, Integer additionalCapacity);
 
-    List<EventResponseDto> searchEvents(EventStatus status, Integer eventTypeId, LocalDateTime from, LocalDateTime to);
+    List<EventResponseDto> searchEvents(
+            EventStatus status,
+            Integer eventTypeId,
+            LocalDateTime from,
+            LocalDateTime to);
 
     List<EventResponseDto> getUpcomingEvents();
 
     List<EventResponseDto> getDeletedEvents();
 
-    void restoreEvent(Integer id);
-
+    EventResponseDto restoreEvent(Integer id);
 }

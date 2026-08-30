@@ -19,7 +19,8 @@ public class EventResponseDto {
     private String title;
     private String description;
     private String location;
-    private LocalDateTime eventDate;
+    private LocalDateTime startDateTime;
+    private LocalDateTime endDateTime;
     private Integer capacity;
     private String category;
     private EventStatus status;

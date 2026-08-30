@@ -15,7 +15,8 @@ public class EventMapperImpl implements EventMapper {
                 .title(payload.getTitle())
                 .description(payload.getDescription())
                 .location(payload.getLocation())
-                .eventDate(payload.getEventDate())
+                .startDateTime(payload.getStartDateTime())
+                .endDateTime(payload.getEndDateTime())
                 .capacity(payload.getCapacity())
                 .category(payload.getCategory())
                 .status(payload.getStatus())
@@ -30,10 +31,13 @@ public class EventMapperImpl implements EventMapper {
                 .title(event.getTitle())
                 .description(event.getDescription())
                 .location(event.getLocation())
-                .eventDate(event.getEventDate())
+                .startDateTime(event.getStartDateTime())
+                .endDateTime(event.getEndDateTime())
                 .capacity(event.getCapacity())
                 .category(event.getCategory())
                 .status(event.getStatus())
+                .eventTypeId(event.getEventType() == null ? null : event.getEventType().getId())
+                .eventTypeName(event.getEventType() == null ? null : event.getEventType().getName())
                 .build();
     }
 }

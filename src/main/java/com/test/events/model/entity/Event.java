@@ -4,7 +4,8 @@ import com.test.events.model.enums.EventStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
-import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.SQLRestriction;
@@ -12,7 +13,8 @@ import org.hibernate.annotations.SQLRestriction;
 import java.time.LocalDateTime;
 
 @Entity
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
@@ -38,13 +40,13 @@ public class Event {
     @Column(nullable = false)
     private String location;
 
-    // --- التعديل 2: استبدال eventDate بتواريخ البداية والنهاية ---
+
     @Column(name = "start_date_time", nullable = false)
     private LocalDateTime startDateTime;
 
     @Column(name = "end_date_time", nullable = false)
     private LocalDateTime endDateTime;
-    // -------------------------------------------------------------
+
 
     @Column(nullable = false)
     private Integer capacity;
@@ -53,10 +55,11 @@ public class Event {
     private String category;
 
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private EventStatus status;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "event_type_id")
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "event_type_id", nullable = false)
     private EventType eventType;
 
     @Column(name = "deleted_at")
